@@ -3,62 +3,895 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samipya — Coming Soon</title>
+  <title>Samipya — Discover What's Near You</title>
+  <link rel="icon" href="logo1.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: #ffffff;
-      color: #1a1a1a;
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --saffron: #D97B2B;
+      --terracotta: #B85A3A;
+      --forest: #2E6B3A;
+      --forest-deep: #1B4725;
+      --cream: #FDF6EE;
+      --sand: #F3E8D9;
+      --charcoal: #1A1A2E;
+      --ink: #2C2C3A;
+      --warm-white: #FFFAF5;
+      --mist: rgba(45, 101, 58, 0.08);
     }
-    .wrap {
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--warm-white);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+    .accent-font { font-family: 'Caveat', cursive; }
+
+    /* ── Grain texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+                  transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(253, 246, 238, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+      padding: 0.6rem 2rem;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--charcoal);
+    }
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+      transition: height 0.4s;
+    }
+    .nav.scrolled .nav-logo img { height: 28px; }
+    .nav-logo span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-domain {
+      font-size: 0.8rem;
+      color: var(--forest);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* ── Hero ── */
+    .hero {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
     }
-    .logo {
-      width: 220px;
-      height: auto;
-      display: block;
-      margin-bottom: 24px;
+
+    /* Topographic background lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(ellipse 600px 600px at 30% 40%, var(--forest) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 500px at 70% 60%, var(--saffron) 0%, transparent 70%);
     }
-    h1 {
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
+
+    .hero-logo-wrapper {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      border-radius: 24px;
+      filter: drop-shadow(0 8px 32px rgba(217, 123, 43, 0.18));
+    }
+
+    /* Radar ping rings */
+    .radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px solid var(--forest);
+      opacity: 0;
+      animation: radar-pulse 3.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+    }
+    .radar-ring:nth-child(2) { animation-delay: 0s; }
+    .radar-ring:nth-child(3) { animation-delay: 1.2s; }
+    .radar-ring:nth-child(4) { animation-delay: 2.4s; }
+
+    @keyframes radar-pulse {
+      0%   { width: 110px; height: 110px; opacity: 0.35; }
+      100% { width: 320px; height: 320px; opacity: 0; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--forest);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--ink);
+      opacity: 0.6;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .coming-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--forest-deep);
+      color: var(--cream);
+      padding: 0.7rem 1.6rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      margin: 0;
-      color: #1f6f7f;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .coming-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5CDB6E;
+      animation: dot-pulse 2s ease-in-out infinite;
+    }
+    @keyframes dot-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--ink);
+      opacity: 0.3;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .scroll-hint svg {
+      animation: scroll-bob 2s ease-in-out infinite;
+    }
+    @keyframes scroll-bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    /* ── Divider pin ── */
+    .pin-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 0;
+    }
+    .pin-divider svg {
+      color: var(--terracotta);
+      opacity: 0.35;
+    }
+    .pin-divider::before,
+    .pin-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--terracotta), transparent);
+      opacity: 0.2;
+      margin: 0 1.2rem;
+    }
+
+    /* ── Story section ── */
+    .story {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 2rem 2rem 5rem;
+    }
+    .story-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1.2rem;
+    }
+    .story h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--charcoal);
+      line-height: 1.25;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.02em;
+    }
+    .story p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      opacity: 0.75;
+      margin-bottom: 1.4rem;
+    }
+    .story p strong {
+      color: var(--charcoal);
+      opacity: 1;
+      font-weight: 600;
+    }
+    .handwritten-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--forest);
+      margin-top: 2rem;
+      padding-left: 1.2rem;
+      border-left: 3px solid var(--saffron);
+      line-height: 1.5;
+    }
+
+    /* ── How it works ── */
+    .how-section {
+      background: var(--sand);
+      padding: 5rem 2rem;
+      position: relative;
+    }
+    .how-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--warm-white), var(--sand));
+    }
+    .how-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--warm-white), var(--sand));
+    }
+
+    .how-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .how-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 0.8rem;
+    }
+    .how-inner > h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--charcoal);
+      margin-bottom: 3.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    /* Connecting line between steps */
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: 16.66%;
+      right: 16.66%;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracotta) 0px,
+        var(--terracotta) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      opacity: 0.3;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-icon {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 1.2rem;
+      background: var(--warm-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s;
+    }
+    .step:hover .step-icon {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .step-icon svg {
+      color: var(--forest);
+    }
+    .step-number {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--saffron);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .step h3 {
+      font-size: 1.2rem;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      opacity: 0.6;
+      line-height: 1.6;
+    }
+
+    /* ── Team section ── */
+    .team-section {
+      padding: 5rem 2rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .team-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 0.8rem;
+    }
+    .team-section > h2 {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .team-subtitle {
+      text-align: center;
+      color: var(--ink);
+      opacity: 0.5;
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .team-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s;
+    }
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+    }
+
+    /* Decorative corner accent */
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 0 20px 0 80px;
+      opacity: 0.07;
+    }
+    .team-card:nth-child(1)::before { background: var(--saffron); }
+    .team-card:nth-child(2)::before { background: var(--forest); }
+
+    .team-card .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .team-card:nth-child(1) .avatar { background: var(--saffron); }
+    .team-card:nth-child(2) .avatar { background: var(--forest); }
+
+    .team-card .role-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 0.8rem;
+    }
+    .team-card:nth-child(1) .role-tag {
+      background: rgba(217, 123, 43, 0.1);
+      color: var(--saffron);
+    }
+    .team-card:nth-child(2) .role-tag {
+      background: rgba(46, 107, 58, 0.1);
+      color: var(--forest);
+    }
+
+    .team-card h3 {
+      font-size: 1.4rem;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+    .team-card .title {
+      font-size: 0.88rem;
+      color: var(--ink);
+      opacity: 0.55;
+      margin-bottom: 1.2rem;
+    }
+
+    .team-card .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      opacity: 0.65;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      transition: opacity 0.3s;
+    }
+    .team-card .contact-row:hover { opacity: 1; }
+    .team-card .contact-row svg { flex-shrink: 0; }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 4rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .footer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(ellipse 400px 400px at 20% 80%, var(--saffron) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 80% 20%, var(--forest) 0%, transparent 70%);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .footer-logo img { height: 32px; border-radius: 8px; }
+    .footer-logo span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+    }
+
+    .footer-service {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0.6rem 1.4rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      color: rgba(253, 246, 238, 0.8);
+    }
+    .footer-service .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5CDB6E;
+      animation: dot-pulse 2s ease-in-out infinite;
+    }
+
+    .footer-domain {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-domain a {
+      color: var(--cream);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(253, 246, 238, 0.25);
+      transition: border-color 0.3s;
+    }
+    .footer-domain a:hover {
+      border-color: var(--saffron);
+    }
+
+    .footer-location {
+      font-size: 0.82rem;
+      opacity: 0.4;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.8rem;
+      font-size: 0.75rem;
+      opacity: 0.35;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .steps::before { display: none; }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 5rem 1.5rem 4rem; }
+      .hero-logo { width: 88px; height: 88px; }
+      @keyframes radar-pulse {
+        0%   { width: 88px; height: 88px; opacity: 0.35; }
+        100% { width: 240px; height: 240px; opacity: 0; }
+      }
+
+      .nav { padding: 0.8rem 1.2rem; }
+      .nav.scrolled { padding: 0.5rem 1.2rem; }
+
+      .story { padding: 2rem 1.5rem 4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .team-card { padding: 2rem 1.5rem; }
+      .hero h1 { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Samipya logo">
-      <g fill="none" stroke="#1f6f7f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Shopping bag body -->
-        <path d="M40 70 L40 175 L120 175 L120 70 Z"/>
-        <!-- Bag handle -->
-        <path d="M60 70 C60 40, 100 40, 100 70"/>
-        <!-- Location pin -->
-        <path d="M140 80
-                 C165 80, 180 100, 180 120
-                 C180 145, 145 175, 140 180
-                 C135 175, 100 145, 100 120
-                 C100 100, 115 80, 140 80 Z"
-              fill="#ffffff"/>
-        <!-- Pin inner circle -->
-        <circle cx="140" cy="120" r="12" fill="#ffffff"/>
-      </g>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">
+      <img src="logo1.png" alt="Samipya">
+      <span>Samipya</span>
+    </a>
+    <span class="nav-domain">samipya.tech</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-logo-wrapper">
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <div class="radar-ring"></div>
+      <img src="logo1.png" alt="Samipya" class="hero-logo">
+    </div>
+    <h1>Discover what's<br><em>near you</em></h1>
+    <p class="hero-sub">
+      The marketplace that connects you to shops around the corner &mdash;
+      not warehouses across the country.
+    </p>
+    <div class="coming-badge">
+      <span class="pulse-dot"></span>
+      Launching Soon in Bharatpur
+    </div>
+    <div class="scroll-hint">
+      <span>Our story</span>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M8 3v10M3 8l5 5 5-5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Pin Divider -->
+  <div class="pin-divider">
+    <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor">
+      <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 16c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/>
     </svg>
-    <h1>Samipya is coming soon</h1>
-  </main>
+  </div>
+
+  <!-- Story -->
+  <section class="story">
+    <p class="story-label reveal">About Samipya</p>
+    <h2 class="reveal">We started with a simple frustration</h2>
+    <p class="reveal">
+      It’s two days to the function. Your wife wants a saree. Your daughter wants a stylish dress. Your son wants new sneakers. And you need some nice utensils, some puja items, and that elusive mixer attachment that no one seems to stock. <strong>You can’t order online  every delivery takes days and delivery cost more than the product. But you also don’t want to spend the entire day running around to stores all over the city, not knowing who has what or at what price.</strong> Let Samipya help
+    </p>
+    <p class="reveal">
+    Search from the comfort of your home. Find out which local stores carry exactly what you’re looking for. Compare products & prices without having to lift a finger. Then go to just one store  the one that’s worth visiting.
+
+Quicker. Simple. No waiting for delivery. No hunting. Just your neighbourhood, at your fingertips.
+    </p>
+    <p class="reveal">
+      <strong>Samipya</strong> fixes that gap. We're building a hyperlocal marketplace for <strong>Bharatpur, Nepal</strong> that shows you which shops near you carry what you're looking for starting with Furniture, Tech and Clothing. You search, you ping the shop to check, you walk in and buy. No delivery fees. No blind guesses. No waiting.
+    </p>
+    <p class="reveal">
+      For shop owners, we replace the hope that someone walks past with the certainty that <strong>nearby customers are actively looking</strong> for what they sell.
+    </p>
+    <div class="handwritten-note reveal">
+      "Samipya" means nearness &mdash; and that's the whole point.<br>
+      The best things are already close by. You just need to find them.
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <div class="how-inner">
+      <p class="how-label reveal">How It Works</p>
+      <h2 class="reveal">Three steps. No complications.</h2>
+      <div class="steps">
+
+        <div class="step reveal reveal-delay-1">
+          <div class="step-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <p class="step-number">Step one</p>
+          <h3>Search</h3>
+          <p>Type what you need. We show you shops nearby that actually have it &mdash; sorted by distance.</p>
+        </div>
+
+        <div class="step reveal reveal-delay-2">
+          <div class="step-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="10" r="1" fill="currentColor"/>
+              <circle cx="8" cy="10" r="1" fill="currentColor"/>
+              <circle cx="16" cy="10" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="step-number">Step two</p>
+          <h3>Ping</h3>
+          <p>Message the shop to confirm availability. One tap &mdash; "Is this in stock? I'm on my way."</p>
+        </div>
+
+        <div class="step reveal reveal-delay-3">
+          <div class="step-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <p class="step-number">Step three</p>
+          <h3>Visit</h3>
+          <p>Walk in, see it, touch it, buy it. The transaction happens in the shop &mdash; as it should.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pin Divider -->
+  <div class="pin-divider">
+    <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor">
+      <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 16c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/>
+    </svg>
+  </div>
+
+  <!-- Team -->
+  <section class="team-section">
+    <p class="team-label reveal">The People Behind Samipya</p>
+    <h2 class="reveal">Built by locals, for locals</h2>
+    <p class="team-subtitle reveal">We know these streets. We know these shops. That's why we're building this here first.</p>
+
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="avatar">AT</div>
+        <span class="role-tag">Project Lead</span>
+        <h3>Angad Thapa</h3>
+        <p class="title">Project Managing Admin</p>
+        <a href="tel:+9779821894320" class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          +977 9821894320
+        </a>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="avatar">SL</div>
+        <span class="role-tag">Tech Lead</span>
+        <h3>Swayam Lama</h3>
+        <p class="title">Technical Operation Admin</p>
+        <a href="tel:+9779829028280" class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          +977 9829028280
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="logo1.png" alt="Samipya">
+      <span>Samipya</span>
+    </div>
+    <div class="footer-service">
+      <span class="pulse-dot"></span>
+      Full service will be starting soon
+    </div>
+    <p class="footer-domain">
+      <a href="https://samipya.tech" target="_blank" rel="noopener">samipya.tech</a>
+    </p>
+    <p class="footer-location">
+      <svg width="12" height="12" viewBox="0 0 24 32" fill="currentColor">
+        <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 16c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z"/>
+      </svg>
+      Bharatpur, Nepal
+    </p>
+    <p class="footer-bottom">&copy; 2026 Samipya. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // ── Nav scroll effect ──
+    const nav = document.getElementById('nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      nav.classList.toggle('scrolled', scrollY > 60);
+      lastScroll = scrollY;
+    }, { passive: true });
+
+    // ── Scroll reveal with Intersection Observer ──
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ── Smooth parallax for hero elements ──
+    const heroLogo = document.querySelector('.hero-logo-wrapper');
+    const heroH1 = document.querySelector('.hero h1');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY < window.innerHeight) {
+        const factor = scrollY / window.innerHeight;
+        heroLogo.style.transform = `translateY(${scrollY * 0.15}px) scale(${1 - factor * 0.1})`;
+        heroH1.style.transform = `translateY(${scrollY * 0.08}px)`;
+        heroH1.style.opacity = 1 - factor * 0.8;
+      }
+    }, { passive: true });
+
+    // ── Hide scroll hint after first scroll ──
+    const scrollHint = document.querySelector('.scroll-hint');
+    let hintHidden = false;
+
+    window.addEventListener('scroll', () => {
+      if (!hintHidden && window.scrollY > 100) {
+        scrollHint.style.opacity = '0';
+        scrollHint.style.transition = 'opacity 0.5s';
+        hintHidden = true;
+      }
+    }, { passive: true });
+  </script>
+
 </body>
 </html>
