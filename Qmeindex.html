@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QMe — Smart Cafe & Restaurant Management</title>
+    <meta name="description" content="QMe connects your waiters, kitchen and customers on one local system. No internet required, no monthly fees.">
+    <link rel="icon" href="logo.png" type="image/png">
+    <!-- Fonts, icons and GSAP are bundled locally so the site works fully offline -->
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========== Preloader ========== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <img src="logo.png" alt="QMe" class="preloader-logo">
+            <div class="preloader-bar"><span class="preloader-fill"></span></div>
+            <p class="preloader-text">Scan <i>•</i> Order <i>•</i> Enjoy</p>
+        </div>
+        <div class="preloader-curtain c1"></div>
+        <div class="preloader-curtain c2"></div>
+    </div>
+
+    <!-- ========== Cursor glow ========== -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- ========== Scroll progress ========== -->
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- ========== Navigation ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#top" class="logo">
+                <span class="logo-mark"><i class="fas fa-qrcode"></i></span>
+                <span class="logo-text">QMe</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#problem" class="nav-link">Why</a></li>
+                <li><a href="#solution" class="nav-link">System</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#order" class="nav-link">Try the demo</a></li>
+                <li><a href="#team" class="nav-link">Know Us</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a class="btn btn-primary btn-nav magnetic" href="https://wa.me/9779821894320" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> Request Demo
+            </a>
+            <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+    <!-- ========== Hero ========== -->
+    <header class="hero" id="top">
+        <div class="hero-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="grid-lines"></div>
+        </div>
+
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="pulse-dot"></span>
+                    Built in Nepal · Works 100% offline
+                </div>
+                <h1 class="hero-title">
+                    <span class="line">Smart Cafe &amp;</span>
+                    <span class="line"><span class="highlight">Restaurant</span></span>
+                    <span class="line">Management</span>
+                </h1>
+                <p class="hero-subtitle">Connect your waiters, kitchen and customers on one powerful local system. No internet required. No monthly fees. Just orders that flow.</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary btn-large magnetic" href="https://wa.me/9779821894320" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Request a Live Demo
+                    </a>
+                    <a class="btn btn-ghost btn-large magnetic" href="#how-it-works">
+                        <i class="fas fa-play"></i> See how it works
+                    </a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item"><i class="fas fa-wifi-slash"></i> No internet needed</div>
+                    <div class="trust-item"><i class="fas fa-infinity"></i> One-time purchase</div>
+                    <div class="trust-item"><i class="fas fa-bolt"></i> Setup in hours</div>
+                </div>
+            </div>
+
+            <!-- 3D device stage -->
+            <div class="hero-visual">
+                <div class="stage" id="stage">
+                    <div class="orbit orbit-1"></div>
+                    <div class="orbit orbit-2"></div>
+
+                    <!-- Server / laptop -->
+                    <div class="device device-server" data-depth="30">
+                        <div class="device-screen">
+                            <div class="screen-bar"><span></span><span></span><span></span></div>
+                            <div class="screen-title"><i class="fas fa-server"></i> QMe Server</div>
+                            <div class="screen-rows">
+                                <div class="row"><span class="dot green"></span> Table 4 · Preparing</div>
+                                <div class="row"><span class="dot orange"></span> Table 7 · New order</div>
+                                <div class="row"><span class="dot gold"></span> Table 2 · Billing</div>
+                            </div>
+                            <div class="screen-chart">
+                                <i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:70%"></i><i style="--h:95%"></i>
+                            </div>
+                        </div>
+                        <div class="device-base"></div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="device device-phone" data-depth="60">
+                        <div class="phone-notch"></div>
+                        <div class="phone-screen">
+                            <div class="phone-header"><i class="fas fa-utensils"></i> Menu</div>
+                            <div class="menu-item"><span>Cappuccino</span><b>Rs 180</b></div>
+                            <div class="menu-item"><span>Chicken Momo</span><b>Rs 220</b></div>
+                            <div class="menu-item"><span>Cold Coffee</span><b>Rs 200</b></div>
+                            <div class="phone-qr">
+                                <div class="qr-grid">
+                                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                                </div>
+                                <div class="scan-line"></div>
+                            </div>
+                            <div class="phone-cta">Order</div>
+                        </div>
+                    </div>
+
+                    <!-- Kitchen display -->
+                    <div class="device device-kds" data-depth="45">
+                        <div class="kds-head"><i class="fas fa-fire"></i> Kitchen</div>
+                        <div class="ticket"><span class="t-num">T4</span><span>2× Momo · 1× Latte</span><em>02:14</em></div>
+                        <div class="ticket new"><span class="t-num">T7</span><span>1× Burger · Extra cheese</span><em>new</em></div>
+                    </div>
+
+                    <!-- floating badges -->
+                    <div class="badge badge-1" data-depth="90"><i class="fas fa-check"></i> Order synced</div>
+                    <div class="badge badge-2" data-depth="80"><i class="fas fa-receipt"></i> Bill printed</div>
+                    <div class="badge badge-3" data-depth="100"><i class="fas fa-wifi"></i> Local WiFi</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-hint">
+            <span class="mouse"><span></span></span>
+            <small>Scroll</small>
+        </div>
+    </header>
+
+    <!-- ========== Marquee ========== -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Scan <i>•</i> Order <i>•</i> Enjoy <i>•</i> No Internet Needed <i>•</i> No Monthly Fees <i>•</i> Waiter App <i>•</i> Kitchen Display <i>•</i> Smart Billing <i>•</i></span>
+            <span>Scan <i>•</i> Order <i>•</i> Enjoy <i>•</i> No Internet Needed <i>•</i> No Monthly Fees <i>•</i> Waiter App <i>•</i> Kitchen Display <i>•</i> Smart Billing <i>•</i></span>
+        </div>
+    </div>
+
+    <!-- ========== Stats ========== -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat"><div class="stat-num"><span data-count="0">0</span></div><p>Monthly fees. Ever.</p></div>
+            <div class="stat"><div class="stat-num"><span data-count="100">0</span>%</div><p>Works offline on local WiFi</p></div>
+            <div class="stat"><div class="stat-num"><span data-count="3">0</span> <small>mo</small></div><p>Support &amp; updates included</p></div>
+            <div class="stat"><div class="stat-num"><span data-count="35">0</span>%</div><p>Early tester discount</p></div>
+        </div>
+    </section>
+
+    <!-- ========== Problem ========== -->
+    <section class="problem" id="problem">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">The Challenge</span>
+                <h2 class="section-title reveal-words">Managing a restaurant shouldn't be this hard</h2>
+                <p class="section-subtitle">Most systems are built for cloud subscriptions and fast internet. Nepal's cafés deserve better.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card flip-card">
+                    <div class="icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <h3>High Costs</h3>
+                    <p>Expensive monthly subscriptions that quietly drain your margins, month after month.</p>
+                    <span class="card-num">01</span>
+                </div>
+                <div class="problem-card flip-card">
+                    <div class="icon"><i class="fas fa-wifi-slash"></i></div>
+                    <h3>Connectivity Issues</h3>
+                    <p>Cloud-based systems fail the moment the internet drops — right in the dinner rush.</p>
+                    <span class="card-num">02</span>
+                </div>
+                <div class="problem-card flip-card">
+                    <div class="icon"><i class="fas fa-clock"></i></div>
+                    <h3>Slow Orders</h3>
+                    <p>Manual order taking creates delays, wrong dishes and unhappy tables.</p>
+                    <span class="card-num">03</span>
+                </div>
+                <div class="problem-card flip-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Poor Visibility</h3>
+                    <p>No real-time view of what's ordered, what's cooking and what's ready.</p>
+                    <span class="card-num">04</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Solution (pinned) ========== -->
+    <section class="solution" id="solution">
+        <div class="solution-pin">
+            <div class="container solution-grid">
+                <div class="solution-text">
+                    <span class="section-tag">Meet QMe</span>
+                    <h2 class="section-title left">One local system.<br><span class="grad">Zero monthly fees.</span></h2>
+                    <p>QMe runs on a standalone server — any laptop — that your waiters and kitchen connect to over WiFi. No cloud. No subscriptions. No surprise bills.</p>
+                    <ul class="solution-list">
+                        <li><i class="fas fa-check"></i> Standalone system — works without internet</li>
+                        <li><i class="fas fa-check"></i> One-time, affordable purchase</li>
+                        <li><i class="fas fa-check"></i> 3 months of support and updates included</li>
+                        <li><i class="fas fa-check"></i> Fully customizable for your workflow</li>
+                    </ul>
+                </div>
+
+                <div class="system-diagram">
+                    <svg class="diagram-lines" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#10B981"/>
+                                <stop offset="1" stop-color="#F97316"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="ring" cx="200" cy="200" r="150" stroke="rgba(16,185,129,.18)" stroke-width="1.5" stroke-dasharray="4 8"/>
+                        <path class="link link-1" d="M200 200 C 200 120, 120 110, 80 80" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <path class="link link-2" d="M200 200 C 200 120, 280 110, 320 80" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <path class="link link-3" d="M200 200 C 200 280, 200 300, 200 330" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round"/>
+                        <circle class="packet p1" r="5" fill="#F97316"/>
+                        <circle class="packet p2" r="5" fill="#10B981"/>
+                        <circle class="packet p3" r="5" fill="#FBBF24"/>
+                    </svg>
+                    <div class="node node-server">
+                        <i class="fas fa-laptop"></i>
+                        <span>Local Server</span>
+                        <em>No internet needed</em>
+                    </div>
+                    <div class="node node-sm node-waiter"><i class="fas fa-mobile-alt"></i><span>Waiter App</span></div>
+                    <div class="node node-sm node-customer"><i class="fas fa-qrcode"></i><span>Customer QR</span></div>
+                    <div class="node node-sm node-kitchen"><i class="fas fa-utensils"></i><span>Kitchen</span></div>
+                    <div class="wifi-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Features (horizontal scroll) ========== -->
+    <section class="features" id="features">
+        <div class="features-pin">
+            <div class="container features-head">
+                <span class="section-tag">Powerful Features</span>
+                <h2 class="section-title left">Everything you need,<br>nothing you don't</h2>
+                <div class="features-progress"><span></span></div>
+            </div>
+            <div class="features-track">
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-qrcode"></i></div>
+                    <span class="feature-index">01</span>
+                    <h3>QR Code Ordering</h3>
+                    <p>Customers browse your menu on their phone, build an order QR, and waiters scan it instantly. Fast, error-free ordering.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <span class="feature-index">02</span>
+                    <h3>Waiter App</h3>
+                    <p>Waiters join the server with one scan. Take orders, track table status and sync with the kitchen in real time.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                    <span class="feature-index">03</span>
+                    <h3>Kitchen Display</h3>
+                    <p>Orders flow straight to kitchen screens with item counts, table numbers and customer notes.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-receipt"></i></div>
+                    <span class="feature-index">04</span>
+                    <h3>Intelligent Billing</h3>
+                    <p>Auto-calculate VAT and custom taxes. Print bills instantly. No manual math, no disputes.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-link"></i></div>
+                    <span class="feature-index">05</span>
+                    <h3>One-Click QR Hub</h3>
+                    <p>WiFi, socials, reviews and payments (eSewa, Khalti) — all one QR away on your devices.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                    <span class="feature-index">06</span>
+                    <h3>Tip Management</h3>
+                    <p>Track waiter tips with built-in calculation and recording. Fair, transparent, automatic.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sticky-note"></i></div>
+                    <span class="feature-index">07</span>
+                    <h3>Internal Notes</h3>
+                    <p>"Milk stock low", "Table 3 switch faulty" — admin, waiters and kitchen stay informed.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-history"></i></div>
+                    <span class="feature-index">08</span>
+                    <h3>Activity Logs</h3>
+                    <p>Know who logged in and when. Security and accountability across your whole team.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                    <span class="feature-index">09</span>
+                    <h3>Virtual Menu Design</h3>
+                    <p>A beautiful, customizable digital menu designed for you — included with your system.</p>
+                </article>
+                <article class="feature-card feature-cta">
+                    <h3>Want something custom?</h3>
+                    <p>Ask for a feature. We'll build what your café actually needs.</p>
+                    <a class="btn btn-light magnetic" href="https://wa.me/9779821894320" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Talk to us</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== How it works (pinned steps) ========== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">How It Works</span>
+                <h2 class="section-title reveal-words">From table to kitchen in seconds</h2>
+            </div>
+        </div>
+        <div class="how-pin">
+            <div class="container how-grid">
+                <div class="how-phone-wrap">
+                    <div class="how-phone">
+                        <div class="phone-notch"></div>
+                        <div class="how-screens">
+                            <div class="how-screen s1">
+                                <div class="hs-title"><i class="fas fa-qrcode"></i> Scan table QR</div>
+                                <div class="hs-qr"><div class="qr-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                                <p>Menu opens instantly — no app install.</p>
+                            </div>
+                            <div class="how-screen s2">
+                                <div class="hs-title"><i class="fas fa-utensils"></i> Build order</div>
+                                <div class="menu-item"><span>Cappuccino</span><b>×1</b></div>
+                                <div class="menu-item"><span>Chicken Momo</span><b>×2</b></div>
+                                <div class="menu-item"><span>Cold Coffee</span><b>×1</b></div>
+                                <div class="hs-total">Total <b>Rs 820</b></div>
+                            </div>
+                            <div class="how-screen s3">
+                                <div class="hs-title"><i class="fas fa-mobile-alt"></i> Waiter scans</div>
+                                <div class="hs-check"><i class="fas fa-check"></i></div>
+                                <p>Order confirmed · Table 4</p>
+                            </div>
+                            <div class="how-screen s4">
+                                <div class="hs-title"><i class="fas fa-fire"></i> Kitchen cooks</div>
+                                <div class="ticket"><span class="t-num">T4</span><span>2× Momo · 1× Latte</span><em>new</em></div>
+                                <div class="hs-bar"><span></span></div>
+                                <p>Bill ready with VAT auto-applied.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phone-glow"></div>
+                </div>
+
+                <!-- <div class="how-steps">
+                    <div class="how-step" data-step="1">
+                        <span class="step-num">01</span>
+                        <h3>Customer scans &amp; browses</h3>
+                         <p>Every table gets a QR. Guests open your virtual menu on their own phone — no app, no account.</p>
+                    </div>
+                    <div class="how-step" data-step="2">
+                        <span class="step-num">02</span>
+                        <h3>They build an order QR</h3>
+                        <p>Items, quantities and notes are packed into a single order code. No typos, no "I said no onions".</p>
+                    </div>
+                    <div class="how-step" data-step="3">
+                        <span class="step-num">03</span>
+                        <h3>Waiter scans in one tap</h3>
+                         <p>The waiter app reads the code and the order syncs to the server over local WiFi in under a second.</p>
+                    </div>
+                    <div class="how-step" data-step="4">
+                        <span class="step-num">04</span>
+                        <h3>Kitchen cooks, billing's done</h3>
+                        <p>The ticket lands on the kitchen display. When it's time to pay, the bill prints with taxes already calculated.</p>  
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Interactive product previews ========== -->
+    <section class="showcase order-showcase" id="order">
+        <div class="container showcase-grid">
+            <div class="order-card">
+                <div class="order-card-head">
+                    <div>
+                        
+                        Try the flow
+                        <h3>Table 6 menu</h3>
+                    </div>
+                    <span class="order-status"><span></span> Sample menu</span>
+                </div>
+                <p class="order-intro">Choose a few items to preview an order.</p>
+                <div class="order-menu" id="order-menu">
+                    <div class="order-row" data-price="280">
+                        <div><strong>Chicken momo</strong><small>Rs 280</small></div>
+                        <div class="quantity">
+                            <button type="button" data-i="0" data-d="-1" aria-label="Remove one chicken momo">−</button>
+                            <output aria-live="polite">0</output>
+                            <button type="button" data-i="0" data-d="1" aria-label="Add one chicken momo">+</button>
+                        </div>
+                    </div>
+                    <div class="order-row" data-price="90">
+                        <div><strong>Masala tea</strong><small>Rs 90</small></div>
+                        <div class="quantity">
+                            <button type="button" data-i="1" data-d="-1" aria-label="Remove one masala tea">−</button>
+                            <output aria-live="polite">0</output>
+                            <button type="button" data-i="1" data-d="1" aria-label="Add one masala tea">+</button>
+                        </div>
+                    </div>
+                    <div class="order-row" data-price="240">
+                        <div><strong>Veg burger</strong><small>Rs 240</small></div>
+                        <div class="quantity">
+                            <button type="button" data-i="2" data-d="-1" aria-label="Remove one veg burger">−</button>
+                            <output aria-live="polite">0</output>
+                            <button type="button" data-i="2" data-d="1" aria-label="Add one veg burger">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary order-generate" id="generate-order" type="button">
+                    Preview sample order <i class="fas fa-arrow-right"></i>
+                </button>
+                <div class="order-preview" id="order-preview" aria-live="polite" hidden>
+                    <div class="order-preview-code" data-qr="table-6-order" aria-label="Decorative order QR preview, not scannable"></div>
+                    <div>
+                        <strong>Sample order preview</strong>
+                        <p id="order-summary"></p>
+                        <span id="order-total"></span>
+                    </div>
+                </div>
+                <p class="order-hint" id="order-hint" aria-live="polite">This is a visual demo; a live, scannable order QR is created by your QMe menu.</p>
+            </div>
+
+            <div class="showcase-copy">
+                <span class="section-tag">Customer ordering</span>
+                <h2 class="section-title left">Customers order on their own phone.</h2>
+                <p>Guests browse the hosted menu, choose quantities and call a waiter. Their order is sent to the kitchen and reception together.</p>
+                <ul class="showcase-points">
+                    <li><i class="fas fa-check"></i> No app to install for customers</li>
+                    <li><i class="fas fa-check"></i> Fewer mistakes from repeating orders aloud</li>
+                    <li><i class="fas fa-check"></i> Waiters spend time serving, not writing</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase notes-showcase" id="team-tools">
+        <div class="container showcase-grid">
+            <div class="showcase-copy">
+                <span class="section-tag">One shared dashboard</span>
+                <h2 class="section-title left">Notes reach the right people.</h2>
+                <p>Waiters add requests to orders. Kitchen and floor staff flag stock and defects. Notes collect on one dashboard, so the manager can spot issues early.</p>
+            </div>
+            <div class="notes-list">
+                <article class="note-card">
+                    <span class="note-icon"><i class="fas fa-comment-dots"></i></span>
+                    <div><strong>Veg burger <span>Table 4</span></strong><p>Waiter note: less spicy, no onion.</p></div>
+                </article>
+                <article class="note-card">
+                    <span class="note-icon"><i class="fas fa-box-open"></i></span>
+                    <div><strong>Paneer is running low</strong><p>Kitchen note on the dashboard, visible at reception.</p></div>
+                </article>
+                <article class="note-card">
+                    <span class="note-icon"><i class="fas fa-wrench"></i></span>
+                    <div><strong>Chair at Table 9 is wobbly</strong><p>Defect flagged for repair by the floor team.</p></div>
+                </article>
+                <article class="note-card">
+                    <span class="note-icon"><i class="fas fa-receipt"></i></span>
+                    <div><strong>Tips recorded</strong><p>Saved with the bill for the shift summary.</p></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase qr-showcase" id="qr-display">
+        <div class="container showcase-grid">
+            <div class="showcase-copy">
+                <span class="section-tag">One-tap access</span>
+                <h2 class="section-title left">Show any QR in one tap.</h2>
+                <p>The admin saves Wi-Fi details and payment QR codes on the server PC. When a guest asks, the waiter opens the right code straight from the app.</p>
+            </div>
+            <div class="qr-card">
+                <div class="qr-tabs" id="qr-tabs" role="group" aria-label="Choose a QR code preview">
+                    <button class="is-active" type="button" data-kind="Wi-Fi" aria-pressed="true">Wi-Fi</button>
+                    <button type="button" data-kind="eSewa" aria-pressed="false">eSewa</button>
+                    <button type="button" data-kind="Khalti" aria-pressed="false">Khalti</button>
+                    <button type="button" data-kind="Bank" aria-pressed="false">Bank</button>
+                </div>
+                <div class="qr-preview">
+                    <div class="qr-preview-mark" data-qr="Wi-Fi" aria-label="Decorative Wi-Fi QR preview, not scannable"></div>
+                    <strong id="qr-preview-title">Wi-Fi</strong>
+                    <p id="qr-preview-description" aria-live="polite">Decorative preview only · the live app shows your saved code.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Why QMe ========== -->
+    <section class="why-qme" id="why">
+        <div class="why-bg"></div>
+        <div class="container">
+            <div class="section-head">
+                Why Us
+                <h2 class="section-title reveal-words">Built for how cafés&restro actually run</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit"><div class="benefit-number">01</div><h3>Affordable &amp; Transparent</h3><p>No hidden charges. No subscriptions. One upfront cost, then it's yours forever.</p></div>
+                <div class="benefit"><div class="benefit-number">02</div><h3>Reliable &amp; Independent</h3><p>Works offline on your local network. Zero dependency on internet providers.</p></div>
+                <div class="benefit"><div class="benefit-number">03</div><h3>Fast Implementation</h3><p>Setup takes hours, not weeks. Start taking orders the same day.</p></div>
+                <div class="benefit"><div class="benefit-number">04</div><h3>Complete Support</h3><p>3 months of dedicated support, updates and customization to match your workflow.</p></div>
+                <div class="benefit"><div class="benefit-number">05</div><h3>Fully Customizable</h3><p>Ask for features. We build what you need — no generic templates.</p></div>
+                <div class="benefit"><div class="benefit-number">06</div><h3>Professional Design</h3><p>Virtual menu and branding included. Give guests a premium experience.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Pricing ========== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Simple Pricing</span>
+                <h2 class="section-title reveal-words">Everything included. No surprises.</h2>
+                <p class="section-subtitle">One package, one price, no monthly fees.</p>
+            </div>
+
+            <div class="pricing-wrap">
+                <div class="pricing-card tilt" id="pricingCard">
+                    <div class="pricing-shine"></div>
+                    <div class="pricing-ribbon">Early tester · 35% off</div>
+                    <h3>QMe Complete Package</h3>
+                    <div class="price">
+                        <span class="currency">Starting at</span>
+                        <div class="amount-row">
+                            <del>Rs 15,000</del>
+                            <span class="amount">Rs <span class="price-count" data-count="9800">0</span>*</span>
+                        </div>
+                        <p class="price-description">Much cheaper than market alternatives</p>
+                    </div>
+                    <ul class="price-features" style="display: block !important; list-style: disc !important; visibility: visible !important; opacity: 1 !important; margin: 0 0 1.5rem; padding-left: 1.25rem;">
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Server software (standalone license)</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Waiter mobile system</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Kitchen display system</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Virtual menu design &amp; setup</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> QR code system integration</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Tax &amp; billing customization</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> 3 months support &amp; updates</li>
+                        <li style="display: list-item !important; visibility: visible !important; opacity: 1 !important;"><i class="fas fa-check"></i> Custom features per your request</li>
+                    </ul>
+                    <a class="btn btn-primary btn-large btn-block magnetic" href="https://wa.me/9779821894320" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Request Demo</a>
+                    <p class="price-note">* Exact pricing varies with your café/restaurant size and customization needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Meet the team ========== -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-tag">Know Us</span>
+                <h2 class="section-title reveal-words">The people behind QMe</h2>
+                <p class="section-subtitle">Meet the co-founders building simpler tools for restaurants.</p>
+            </div>
+            <div class="team-grid">
+                <article class="team-card">
+                    <div class="team-avatar" aria-hidden="true">AT</div>
+                    <h3>Angad Thapa</h3>
+                    <p class="team-role">Co-Founder</p>
+                    <a class="team-link" href="https://www.linkedin.com/in/angad-thapa-b2408b320/" target="_blank" rel="noopener noreferrer" aria-label="Angad Thapa on LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i> Connect on LinkedIn
+                    </a>
+                </article>
+                <article class="team-card">
+                    <div class="team-avatar team-avatar-alt" aria-hidden="true">SL</div>
+                    <h3>Swayam Lama</h3>
+                    <p class="team-role">Co-Founder</p>
+                    <a class="team-link" href="https://www.linkedin.com/in/swayam-lama-2783b1295/" target="_blank" rel="noopener noreferrer" aria-label="Swayam Lama on LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i> Connect on LinkedIn
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-copy">
+                    <span class="section-tag light">Let's talk</span>
+                    <h2 class="section-title left reveal-words">Ready to transform your restaurant?</h2>
+                    <p>Tell us about your café and we'll show you QMe running live — on your own tables.</p>
+                    <a class="btn btn-light btn-large magnetic" href="https://wa.me/9779821894320" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                </div>
+                <div class="contact-info">
+                    <a class="info-box" href="tel:+9779821894320"><i class="fas fa-phone"></i><div><h4>Call Us</h4><p>+977 9821894320</p></div></a>
+                    <a class="info-box" href="mailto:founder@samipya.tech"><i class="fas fa-envelope"></i><div><h4>Email Us</h4><p>founder@samipya.tech</p></div></a>
+                    <a class="info-box" href="mailto:cto@samipya.tech"><i class="fas fa-envelope"></i><div><h4>CTO</h4><p>cto@samipya.tech</p></div></a>
+                    <div class="info-box"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>Bharatpur, Nepal</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-brand">
+                    <img src="logo.png" alt="QMe — Scan, Order, Enjoy" class="footer-logo-img">
+                    <p>Smart restaurant management, made simple and affordable. Built by Samipya Tech in Bharatpur, Nepal.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#order">Try the order demo</a></li>
+                        <li><a href="#team-tools">Team notes</a></li>
+                        <li><a href="#qr-display">QR display</a></li>
+                        <li><a href="#team">Know Us</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#why">Why QMe</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="mailto:founder@samipya.tech">founder@samipya.tech</a></li>
+                        <li><a href="mailto:cto@samipya.tech">cto@samipya.tech</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 QMe · Samipya Tech. All rights reserved.</p>
+                <p class="footer-tag">Scan <i>•</i> Order <i>•</i> Enjoy</p>
+            </div>
+        </div>
+        <div class="footer-giant" aria-hidden="true">QMe</div>
+    </footer>
+
+    </div><!-- /smooth-content -->
+    </div><!-- /smooth-wrapper -->
+
+    <!-- GSAP 3.13 (all plugins free; bundled locally) -->
+    <script src="vendor/gsap/gsap.min.js"></script>
+    <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+    <script src="vendor/gsap/ScrollSmoother.min.js"></script>
+    <script src="vendor/gsap/ScrollToPlugin.min.js"></script>
+    <script src="vendor/gsap/SplitText.min.js"></script>
+    <script src="vendor/gsap/DrawSVGPlugin.min.js"></script>
+    <script src="vendor/gsap/MotionPathPlugin.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
